@@ -1,0 +1,16 @@
+data/users.json
+data/attempts.json
+data/inquiries.json
+data/submissions.json
+data/activity.json
+data/backups/
+data/*.lock
+data/*.tmp
+data/*.bak
+uploads/*
+!uploads/.htaccess
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data/stock-credits.json

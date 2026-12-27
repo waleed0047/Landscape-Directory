@@ -1,0 +1,1 @@
+<a class="tile reveal" href="<?= e(url('blog/' . $p['slug'] . '/')) ?>"><?= img(post_img($p), $p['title']) ?><span class="tile-t"><span class="cat"><?= e($p['category']) ?></span><b><?= e($p['title']) ?></b><small><?= e(excerpt($p['excerpt'] ?: $p['content'], 90)) ?></small></span></a>

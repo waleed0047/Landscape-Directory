@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "about",
+    "title": "About Us",
+    "content": "<p>This is an independent directory of landscaping, lawn care and tree service businesses in and around Ocala, Florida. Our goal is to help homeowners find local professionals, see where they are and learn more before they call.</p><h2>How listings work</h2><p>Each business profile shows a data status: <strong>Verified</strong>, <strong>Partially verified</strong> or <strong>Unverified</strong>, along with the sources checked. We do not invent contact details, reviews, ratings or project photos. Where information is missing, we leave it blank.</p><h2>Not affiliated</h2><p>We are not affiliated with the businesses listed unless stated. Listing here is not an endorsement.</p><h2>Corrections</h2><p>If you spot an error or want to update a listing, please <a href=\"contact/\">contact us</a> or <a href=\"submit-listing/\">submit your business</a>.</p><h2>Helpful local resource</h2><p>The UF/IFAS Extension Marion County office runs the Florida-Friendly Landscaping program: 2232 NE Jacksonville Rd, Ocala, FL 34470, (352) 671-8400.</p>",
+    "seo": {}
+  },
+  {
+    "slug": "contact",
+    "title": "Contact Us",
+    "content": "<p>Use the form below to reach the directory team. For corrections to a business listing, please include the business name and what should change.</p>",
+    "seo": {}
+  },
+  {
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "content": "<p><em>This is a general template. Please have it reviewed to match how you operate.</em></p><h2>Information we collect</h2><p>When you use the contact, inquiry or listing-submission forms, we store the details you enter (such as name, email, phone and message) so we can respond. We use a session cookie to protect forms from misuse.</p><h2>Analytics</h2><p>If analytics is enabled, we may collect anonymous usage data through Google Analytics.</p><h2>Maps</h2><p>Maps are provided by OpenStreetMap and Leaflet. Your browser contacts OpenStreetMap tile servers to display map images. If you choose &ldquo;Use my location&rdquo;, your location is used only in your browser to filter results.</p><h2>Sharing</h2><p>We do not sell personal information. Inquiries may be passed to the relevant business at your request.</p><h2>Contact</h2><p>Questions about privacy can be sent through the <a href=\"contact/\">contact page</a>.</p>",
+    "seo": {}
+  },
+  {
+    "slug": "terms-and-conditions",
+    "title": "Terms and Conditions",
+    "content": "<p><em>This is a general template. Please have it reviewed before relying on it.</em></p><h2>Use of this website</h2><p>This website provides general information about local landscaping businesses. You agree to use it lawfully and not to misuse the forms or attempt to disrupt the service.</p><h2>Listings</h2><p>Business information comes from public sources or from submissions and may be incomplete or out of date. Always confirm details with the business before hiring.</p><h2>Third-party links</h2><p>We link to external websites we do not control and are not responsible for their content.</p><h2>Changes</h2><p>We may update these terms and the site at any time.</p>",
+    "seo": {}
+  },
+  {
+    "slug": "disclaimer",
+    "title": "Disclaimer",
+    "content": "<p>The information on this website is provided for general guidance only. We do not guarantee the accuracy, completeness or availability of any business listing, and listings are not endorsements or recommendations.</p><p>We do not verify licences, insurance or the quality of work of listed businesses unless a profile explicitly says so. Please do your own checks before hiring.</p><p>Articles are general information, not professional horticultural, legal or financial advice.</p>",
+    "seo": {}
+  }
+]

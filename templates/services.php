@@ -1,0 +1,4 @@
+<section class="page-hero"><div class="wrap"><?= breadcrumbs() ?><h1>Landscaping Services in Ocala, FL</h1><p class="lead">From design to maintenance, explore the services Ocala landscaping businesses offer and find who provides them.</p></div></section>
+<section class="section"><div class="wrap"><div class="grid-3"><?php foreach (categories() as $c): $n = count(array_filter(businesses(), function ($b) use ($c) { return in_array($c['slug'], $b['services'] ?? [], true); })); ?>
+<a class="svc reveal" href="<?= e(svc_url($c['slug'])) ?>"><?php if ($ci = (!empty($c['image']) ? $c['image'] : stock('svc-' . $c['slug']))) echo img($ci, $c['name'], 'svc-img'); else echo '<span class="svc-ico">' . icon($c['slug']) . '</span>'; ?><h3><?= e($c['name']) ?></h3><p><?= e($c['description']) ?></p><span class="more"><?= $n ?> business<?= $n === 1 ? '' : 'es' ?> listed →</span></a>
+<?php endforeach; ?></div></div></section>

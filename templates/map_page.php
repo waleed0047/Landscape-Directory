@@ -1,0 +1,3 @@
+<section class="page-hero"><div class="wrap"><?= breadcrumbs() ?><h1>Explore Ocala Landscapers on the Map</h1><p class="lead">Only businesses with confirmed coordinates are plotted. Others still appear in the list.</p></div></section>
+<?php if ($ix = idea_ctx()): ?><div class="wrap"><p class="notice ok">Sending idea: <b><?= e($ix['title']) ?></b> – open any landscaper's profile and the message will be pre-filled. <a href="<?= e(url('blog/' . $ix['slug'] . '/')) ?>">Back to the idea</a></p></div><?php endif; ?>
+<section class="section"><div class="wrap"><?= render('map_embed') ?></div></section>
