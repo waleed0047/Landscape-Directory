@@ -1,0 +1,14 @@
+{
+  "_credit": "Illustrative images are AI-generated and are not photographs of the listed businesses.",
+  "_note": "These files live in uploads/stock/ and are only fallbacks for slots with no real photo. Replace a slot with a real photo by setting the business/post image in Admin, or run tools/fetch-stock.ps1 for free Pixabay photos (it rewrites this file with per-photo credits and the footer then credits Pixabay).",
+  "hero": { "source": "illustrative (AI-generated)" },
+  "svc-landscape-design": { "source": "illustrative (AI-generated)" },
+  "svc-landscape-installation": { "source": "illustrative (AI-generated)" },
+  "svc-lawn-maintenance": { "source": "illustrative (AI-generated)" },
+  "svc-garden-maintenance": { "source": "illustrative (AI-generated)" },
+  "svc-tree-trimming": { "source": "illustrative (AI-generated)" },
+  "svc-tree-removal": { "source": "illustrative (AI-generated)" },
+  "svc-irrigation-systems": { "source": "illustrative (AI-generated)" },
+  "svc-sod-installation": { "source": "illustrative (AI-generated)" },
+  "svc-hardscaping": { "source": "illustrative (AI-generated)" }
+}

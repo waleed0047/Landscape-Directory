@@ -160,7 +160,7 @@ Before saying a task is finished, verify (and report what you could not verify):
 ## 15. Known state / gaps (update when it changes)
 
 - Seed data: 15 researched businesses (1 verified, 3 partial, 11 unverified); only 2 have coordinates so far. Missing coordinates are filled via Admin → Map Settings → "Find missing coordinates" (OpenStreetMap lookup, human review, then apply).
-- Businesses have no photos of their own yet; stock fallbacks are used and clearly labeled.
+- Businesses have no photos of their own yet. `uploads/stock/*.jpg` (the only committed `uploads/` folder) holds illustrative, AI-generated fallback images for the hero and the `svc-<category>` slots; `stock()`, `biz_img()` and `post_img()` fall back to them and every page labels them in the footer plus a "not a project by this business" note on business profiles. `data/stock-credits.json` `_credit` holds that footer label — update it whenever the image source changes (e.g. after running `tools/fetch-stock.ps1` for real Pixabay photos, which rewrites the file with per-photo credits).
 - Blog has 7 original articles; keep new articles useful and location-specific, no keyword stuffing.
 - Before assuming a feature from the original brief is missing, check `README.md` and the admin menu first.
 

@@ -9,8 +9,11 @@ data/*.tmp
 data/*.bak
 uploads/*
 !uploads/.htaccess
+!uploads/stock/
+uploads/stock/*
+!uploads/stock/*.jpg
+!uploads/stock/*.webp
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-data/stock-credits.json

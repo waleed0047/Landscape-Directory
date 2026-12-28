@@ -117,6 +117,16 @@ function abs_url($p = '') { return site_url() . '/' . ltrim($p, '/'); }
 function stock($slot) { $f = 'uploads/stock/' . preg_replace('/[^a-z0-9-]/', '', strtolower((string)$slot)) . '.jpg'; return is_file(ROOT . '/' . $f) ? $f : ''; }
 function biz_img($b) { if (!empty($b['image'])) return $b['image']; foreach (($b['services'] ?? []) as $s) { if ($x = stock('svc-' . $s)) return $x; } return stock('hero'); }
 function post_img($p) { return !empty($p['image']) ? $p['image'] : stock('post-' . ($p['slug'] ?? '')); }
+function biz_alt($b) { if (!empty($b['image'])) return $b['name'] . ' in Ocala, FL'; $s = biz_services($b); return ($s ? $s[0] : 'Landscaping') . ' – illustrative photo, not a project by this business'; }
+function stock_credit() { // footer label for the fallback images in uploads/stock
+    $f = ROOT . '/data/stock-credits.json';
+    if (!is_file($f)) return '';
+    $j = @json_decode((string)@file_get_contents($f), true);
+    if (!is_array($j)) return '';
+    if (!empty($j['_credit']) && is_string($j['_credit'])) return $j['_credit'];
+    foreach ($j as $v) if (is_array($v) && !empty($v['photographer'])) return 'Stock photos: Pixabay';
+    return '';
+}
 function media_url($p) { if ($p === '' || $p === null) return ''; return preg_match('~^(https?:)?//~', $p) ? $p : url($p); }
 function nav_url($u) { return (preg_match('~^(https?:|mailto:|tel:|#|/)~', $u)) ? $u : url($u); }
 
@@ -332,7 +342,7 @@ function biz_url($b) { return url($b['slug'] . '/'); }
 function biz_services($b) { $m = cat_map(); $o = []; foreach (($b['services'] ?? []) as $s) if (isset($m[$s])) $o[] = $m[$s]['name']; return $o; }
 function biz_card($b, $list = false) {
     $sv = biz_services($b); $addr = trim(($b['address'] ?? '') . ' ' . ($b['city'] ?? '')); $u = biz_url($b); if ($ix = idea_ctx()) $u .= '?idea=' . urlencode($ix['slug']);
-    $o = '<article class="bcard reveal' . ($list ? ' bcard-list' : '') . '"><a class="bcard-img" href="' . e($u) . '" tabindex="-1" aria-hidden="true">' . img(biz_img($b), $b['name'] . ' in Ocala, FL') . '</a><div class="bcard-body">';
+    $o = '<article class="bcard reveal' . ($list ? ' bcard-list' : '') . '"><a class="bcard-img" href="' . e($u) . '" tabindex="-1" aria-hidden="true">' . img(biz_img($b), biz_alt($b)) . '</a><div class="bcard-body">';
     $o .= '<div class="bcard-top">' . badge($b) . (!empty($b['featured']) ? '<span class="vbadge feat">Featured</span>' : '') . '</div>';
     $o .= '<h3><a href="' . e($u) . '">' . e($b['name']) . '</a></h3>';
     $o .= '<p class="muted">' . e(excerpt($b['short'] ?? '', 130)) . '</p>';

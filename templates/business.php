@@ -10,7 +10,7 @@ $cmap = cat_map(); $mainCat = $sv ? $sv[0] : 'Landscaping';
   <div><?= breadcrumbs() ?><p class="eyebrow light"><?= e($mainCat) ?> · Ocala, FL</p><h1><?= e($b['name']) ?></h1><p class="lead"><?= e($b['short']) ?></p>
   <p><?= badge($b) ?></p>
   <p class="btnrow"><a class="btn" href="#contact">Contact</a><?php if (!empty($b['website'])): ?><a class="btn btn-ghost light" href="<?= e($b['website']) ?>" rel="noopener nofollow" target="_blank">Website</a><?php endif; ?><?php if ($tel): ?><a class="btn btn-ghost light" href="tel:<?= e($tel) ?>">Call</a><?php endif; ?></p></div>
-  <div class="biz-hero-img"><?= img(biz_img($b), $b['name'] . ' – landscaping in Ocala, FL', '', false) ?><?php if (empty($b['image']) && biz_img($b)): ?><p class="demo-note">Stock photo – not a project by this business.</p><?php endif; ?></div>
+  <div class="biz-hero-img"><?= img(biz_img($b), biz_alt($b), '', false) ?><?php if (empty($b['image']) && biz_img($b)): ?><p class="demo-note">Illustrative image – not a project by this business.</p><?php endif; ?></div>
 </div></section>
 <section class="section"><div class="wrap biz-grid">
   <div>

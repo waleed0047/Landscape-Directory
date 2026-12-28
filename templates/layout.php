@@ -63,7 +63,7 @@ $logo = $t['brand']['logo'];
       <?php if ($l['footer_cols'] >= 4): ?><div><h4>From the blog</h4><ul class="plain"><?php foreach (array_slice(blog_cats(), 0, 6) as $c): ?><li><a href="<?= e(blog_cat_url($c)) ?>"><?= e($c) ?></a></li><?php endforeach; ?></ul></div><?php endif; ?>
     </div>
     <div class="foot-bottom">
-      <span>&copy; <?= date('Y') ?> <?= e($t['footer']['copyright'] ?: site_name()) ?>. An independent directory – not affiliated with listed businesses.</span><?php if (is_file(ROOT . '/data/stock-credits.json')): ?> <span>Stock photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></span><?php endif; ?>
+      <span>&copy; <?= date('Y') ?> <?= e($t['footer']['copyright'] ?: site_name()) ?>. An independent directory – not affiliated with listed businesses.</span><?php if ($sc = stock_credit()): ?> <span><?= e($sc) ?></span><?php endif; ?>
       <ul class="plain inline"><?php foreach ($nav['footer'] as $n): ?><li><a href="<?= e(nav_url($n['url'])) ?>"><?= e($n['label']) ?></a></li><?php endforeach; ?></ul>
     </div>
   </div>
