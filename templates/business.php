@@ -58,26 +58,24 @@ $prs = []; foreach (($b['projects'] ?? []) as $pr) { if (!empty($pr['before']) &
 
 <section class="section alt" id="contact"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Get in touch</p><h2>Request a quote from <?= e($b['name']) ?></h2><p>Tell them about your project and they can come back with availability and pricing.</p></div>
-  <div class="biz-contact">
-    <div class="biz-contact-card"><h3 class="h4">Contact details</h3><dl class="info">
-      <?php if ($addr): ?><dt>Address</dt><dd><?= e($addr) ?></dd><?php endif; ?>
-      <?php if (!empty($b['phone'])): ?><dt>Phone</dt><dd><a href="tel:<?= e($tel) ?>"><?= e($b['phone']) ?></a></dd><?php endif; ?>
-      <?php if (!empty($b['email'])): ?><dt>Email</dt><dd><a href="mailto:<?= e($b['email']) ?>"><?= e($b['email']) ?></a></dd><?php endif; ?>
-      <?php if (!empty($b['website'])): ?><dt>Website</dt><dd><a href="<?= e($b['website']) ?>" rel="noopener nofollow" target="_blank"><?= e(preg_replace('~^https?://(www\.)?~', '', rtrim($b['website'], '/'))) ?></a></dd><?php endif; ?>
-      <?php if ($areas): ?><dt>Service areas</dt><dd><?= e(implode(', ', $areas)) ?></dd><?php endif; ?>
-      <?php foreach (($b['social'] ?? []) as $k => $v) if ($v) echo '<dt>' . e(ucfirst($k)) . '</dt><dd><a href="' . e($v) . '" rel="noopener nofollow" target="_blank">' . e($v) . '</a></dd>'; ?>
-      <?php if (!$addr && empty($b['phone']) && empty($b['email']) && empty($b['website'])): ?><dt>Listed in</dt><dd><?= e($city) ?>, <?= e(($b['state'] ?? '') ?: 'FL') ?> · <?= e($mainCat) ?></dd><?php endif; ?>
-    </dl>
-    <?php if ($has_hours): ?><h3 class="h4">Opening hours</h3><table class="hours"><?php foreach ($days as $k => $d) if (!empty($hrs[$k])) echo '<tr><th>' . $d . '</th><td>' . e($hrs[$k]) . '</td></tr>'; ?></table><?php endif; ?>
-    <div class="biz-contact-cta"><?php if ($tel): ?><a class="btn btn-sm" href="tel:<?= e($tel) ?>">Call <?= e($b['phone']) ?></a><?php endif; ?><?php if (!empty($b['website'])): ?><a class="btn btn-ghost btn-sm" href="<?= e($b['website']) ?>" rel="noopener nofollow" target="_blank">Business website</a><?php endif; ?><?php if (!$tel && empty($b['website'])): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('services/')) ?>">Browse all services</a><?php endif; ?></div>
-    </div>
-    <div class="biz-contact-card"><h3 class="h4">Send an inquiry</h3><p class="small">Messages go to the directory team, who pass your request on to the business.</p>
-      <?php if ($r): ?><p class="notice <?= $r['ok'] ? 'ok' : 'err' ?>" role="status"><?= e($r['msg']) ?></p><?php endif; ?>
-      <?php if (!$r || !$r['ok']): ?><form method="post" class="form"><?= csrf_field() ?><input type="hidden" name="business" value="<?= e($b['slug']) ?>">
-      <label>Name<input name="name" required></label><div class="form-row"><label>Email<input type="email" name="email" required></label><label>Phone <span class="small">(optional)</span><input type="tel" name="phone"></label></div><label>Message<textarea name="message" rows="5" required><?= e($msg0) ?></textarea></label>
-      <input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Send inquiry</button></form><?php endif; ?></div>
+  <div class="biz-contact-tiles">
+    <?php if ($addr): ?><div><span>Address</span><b><?= e($addr) ?></b></div><?php endif; ?>
+    <?php if (!empty($b['phone'])): ?><div><span>Phone</span><b><a href="tel:<?= e($tel) ?>"><?= e($b['phone']) ?></a></b></div><?php endif; ?>
+    <?php if (!empty($b['email'])): ?><div><span>Email</span><b><a href="mailto:<?= e($b['email']) ?>"><?= e($b['email']) ?></a></b></div><?php endif; ?>
+    <?php if (!empty($b['website'])): ?><div><span>Website</span><b><a href="<?= e($b['website']) ?>" rel="noopener nofollow" target="_blank"><?= e(preg_replace('~^https?://(www\.)?~', '', rtrim($b['website'], '/'))) ?></a></b></div><?php endif; ?>
+    <?php foreach (($b['social'] ?? []) as $k => $v) if ($v) echo '<div><span>' . e(ucfirst($k)) . '</span><b><a href="' . e($v) . '" rel="noopener nofollow" target="_blank">' . e(preg_replace('~^https?://(www\.)?~', '', rtrim($v, '/'))) . '</a></b></div>'; ?>
+    <?php if ($areas): ?><div class="wide"><span>Service areas</span><b><?= e(implode(', ', $areas)) ?></b></div><?php endif; ?>
+    <?php if (!$addr && empty($b['phone']) && empty($b['email']) && empty($b['website']) && !$areas): ?><div class="wide"><span>Listed in</span><b><?= e($city) ?>, <?= e(($b['state'] ?? '') ?: 'FL') ?> · <?= e($mainCat) ?></b></div><?php endif; ?>
   </div>
-  <p class="biz-src small"><b>Data status:</b> <?= badge($b) ?><?= !empty($b['sources']) ? ' Sources checked: ' . e($b['sources']) . '.' : '' ?> Information shown comes from public sources and may be out of date — please confirm details with the business. <a href="<?= e(url('contact/')) ?>">Report a correction</a> · <a href="<?= e(url('contact/')) ?>">Own this business?</a></p>
+  <?php if ($has_hours): ?><div class="biz-hours-card"><h3 class="h4">Opening hours</h3><table class="hours"><?php foreach ($days as $k => $d) if (!empty($hrs[$k])) echo '<tr><th>' . $d . '</th><td>' . e($hrs[$k]) . '</td></tr>'; ?></table></div><?php endif; ?>
+  <div class="biz-form-wrap">
+    <h3 class="h4">Send an inquiry</h3><p class="small">Messages go to the directory team, who pass your request on to the business.</p>
+    <?php if ($r): ?><p class="notice <?= $r['ok'] ? 'ok' : 'err' ?>" role="status"><?= e($r['msg']) ?></p><?php endif; ?>
+    <?php if (!$r || !$r['ok']): ?><form method="post" class="form"><?= csrf_field() ?><input type="hidden" name="business" value="<?= e($b['slug']) ?>">
+    <label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Phone (optional)<input type="tel" name="phone"></label><label>Message<textarea name="message" rows="5" required><?= e($msg0) ?></textarea></label>
+    <input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Send inquiry</button></form><?php endif; ?>
+  </div>
+  <p class="biz-src small"><b>Data status:</b> <?= badge($b) ?><?= !empty($b['sources']) ? ' Sources checked: ' . e($b['sources']) . '.' : '' ?> Information comes from public sources and may be out of date — please confirm details with the business. <a href="<?= e(url('contact/')) ?>">Report a correction</a> · <a href="<?= e(url('contact/')) ?>">Own this business?</a></p>
 </div></section>
 <?php
 $faqs = $b['faqs'] ?? [];
