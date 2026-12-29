@@ -115,6 +115,11 @@ p{margin:0 0 1em}.lead{font-size:1.18em;max-width:60ch}.muted{color:#5d665f}.sma
 .btn-block{width:100%;text-align:center;grid-column:1/-1}
 .biz-page .section{padding:52px 0}
 .biz-page .section-head{margin-bottom:32px}
+.biz-page .h3{margin-top:0}
+.biz-page .section-head h2{margin-bottom:.35em}
+.section-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+.section-row .eyebrow{margin-bottom:8px}
+.section-row h2{margin:0}
 .biz-about{max-width:780px;margin:0 auto;text-align:center}
 .biz-about .eyebrow{margin-bottom:10px}
 .biz-about h2{margin-bottom:16px}
