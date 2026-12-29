@@ -23,20 +23,24 @@ $areas = array_values(array_filter($b['service_areas'] ?? []));
   <li><b><?= e(ucfirst($b['verification'] ?? 'unverified')) ?></b><span>Listing status</span></li>
   <?php if ($updated): ?><li><b><?= e($updated) ?></b><span>Last updated</span></li><?php endif; ?>
 </ul></div></section>
-<section class="section"><div class="wrap biz-grid">
-  <div>
-    <h2>About <?= e($b['name']) ?></h2><div class="prose"><?= $b['description'] ? nl2br(e($b['description'])) : '<p class="muted">A detailed description has not been published yet.</p>' ?></div>
-    <?php if ($svc_slugs): ?>
-    <h2 class="h3" id="services">Services offered</h2>
-    <div class="biz-svc-grid"><?php foreach ($svc_slugs as $s): $c = $cmap[$s]; ?><article class="biz-svc"><span class="svc-ico"><?= icon($s) ?></span><h3><?= e($c['name']) ?></h3><p><?= e(excerpt($c['description'] ?? '', 120)) ?></p><a class="more" href="<?= e(svc_url($s)) ?>">More <?= e(strtolower($c['name'])) ?> in Ocala →</a></article><?php endforeach; ?></div>
-    <?php endif; ?>
-    <?php if ($areas): ?><h2 class="h3">Areas served</h2><ul class="tags big"><?php foreach ($areas as $a): ?><li><?= e($a) ?></li><?php endforeach; ?></ul><?php endif; ?>
-    <?php if (!empty($b['gallery'])): ?><h2 class="h3">Gallery</h2><div class="gallery"><?php foreach ($b['gallery'] as $i => $g): ?><a href="<?= e(media_url($g)) ?>" data-lightbox="gal"><?= img($g, $b['name'] . ' project photo ' . ($i + 1)) ?></a><?php endforeach; ?></div><?php endif; ?>
-    <?php if (!empty($b['projects'])): ?><h2 class="h3">Before &amp; After Projects</h2><?php foreach ($b['projects'] as $pr): if (empty($pr['before']) || empty($pr['after'])) continue; ?><div class="proj"><?= render('ba', ['before' => $pr['before'], 'after' => $pr['after'], 'title' => $pr['title']]) ?><h3><?= e($pr['title']) ?> <small><?= e($pr['category'] ?? '') ?></small></h3><p class="muted"><?= e($pr['description'] ?? '') ?></p></div><?php endforeach; endif; ?>
-    <?php if ($has_map): ?><h2 class="h3">Location</h2><div id="bizmap" class="bizmap" data-lat="<?= (float)$b['lat'] ?>" data-lng="<?= (float)$b['lng'] ?>" data-name="<?= e($b['name']) ?>"></div><p><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=<?= (float)$b['lat'] ?>%2C<?= (float)$b['lng'] ?>">Get directions</a></p><?php endif; ?>
-  </div>
-  <aside class="biz-side" id="contact">
-    <div class="panel"><h2 class="h3">Contact &amp; details</h2><dl class="info">
+<section class="section"><div class="wrap">
+  <h2>About <?= e($b['name']) ?></h2>
+  <div class="narrow-left prose"><?= $b['description'] ? nl2br(e($b['description'])) : '<p class="muted">A detailed description has not been published yet.</p>' ?></div>
+  <?php if ($svc_slugs): ?>
+  <h2 class="h3" id="services">Services offered</h2>
+  <div class="biz-svc-grid"><?php foreach ($svc_slugs as $s): $c = $cmap[$s]; ?><article class="biz-svc"><span class="svc-ico"><?= icon($s) ?></span><h3><?= e($c['name']) ?></h3><p><?= e(excerpt($c['description'] ?? '', 120)) ?></p><a class="more" href="<?= e(svc_url($s)) ?>">More <?= e(strtolower($c['name'])) ?> in Ocala →</a></article><?php endforeach; ?></div>
+  <?php endif; ?>
+  <?php if ($areas): ?><h2 class="h3">Areas served</h2><ul class="tags big"><?php foreach ($areas as $a): ?><li><?= e($a) ?></li><?php endforeach; ?></ul><?php endif; ?>
+</div></section>
+<?php if (!empty($b['gallery'])): ?><section class="section alt"><div class="wrap"><h2>Gallery</h2><div class="gallery"><?php foreach ($b['gallery'] as $i => $g): ?><a href="<?= e(media_url($g)) ?>" data-lightbox="gal"><?= img($g, $b['name'] . ' project photo ' . ($i + 1)) ?></a><?php endforeach; ?></div></div></section><?php endif; ?>
+<?php
+$prs = []; foreach (($b['projects'] ?? []) as $pr) { if (!empty($pr['before']) && !empty($pr['after'])) $prs[] = $pr; }
+if ($prs): ?><section class="section"><div class="wrap"><h2>Before &amp; After</h2><div class="biz-ba-grid"><?php foreach ($prs as $pr): ?><div class="proj"><?= render('ba', ['before' => $pr['before'], 'after' => $pr['after'], 'title' => $pr['title']]) ?><h3><?= e($pr['title']) ?> <small><?= e($pr['category'] ?? '') ?></small></h3><p class="muted"><?= e($pr['description'] ?? '') ?></p></div><?php endforeach; ?></div></div></section><?php endif; ?>
+<?php if ($has_map): ?><section class="section alt"><div class="wrap"><h2>Where to find <?= e($b['name']) ?></h2><?php if ($addr): ?><p class="muted"><?= e($addr) ?></p><?php endif; ?><div id="bizmap" class="bizmap" data-lat="<?= (float)$b['lat'] ?>" data-lng="<?= (float)$b['lng'] ?>" data-name="<?= e($b['name']) ?>"></div><p><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=<?= (float)$b['lat'] ?>%2C<?= (float)$b['lng'] ?>">Get directions</a></p></div></section><?php endif; ?>
+<section class="section" id="contact"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Get in touch</p><h2>Request a quote from <?= e($b['name']) ?></h2><p><?= e($b['short']) ?> Tell them about your project below and they can come back with availability and pricing.</p></div>
+  <div class="biz-contact">
+    <div class="biz-contact-card"><h3 class="h4">Contact details</h3><dl class="info">
       <?php if ($addr): ?><dt>Address</dt><dd><?= e($addr) ?></dd><?php endif; ?>
       <?php if (!empty($b['phone'])): ?><dt>Phone</dt><dd><a href="tel:<?= e($tel) ?>"><?= e($b['phone']) ?></a></dd><?php endif; ?>
       <?php if (!empty($b['email'])): ?><dt>Email</dt><dd><a href="mailto:<?= e($b['email']) ?>"><?= e($b['email']) ?></a></dd><?php endif; ?>
@@ -45,13 +49,13 @@ $areas = array_values(array_filter($b['service_areas'] ?? []));
       <?php foreach (($b['social'] ?? []) as $k => $v) if ($v) echo '<dt>' . e(ucfirst($k)) . '</dt><dd><a href="' . e($v) . '" rel="noopener nofollow" target="_blank">' . e($v) . '</a></dd>'; ?>
     </dl>
     <?php if ($has_hours): ?><h3 class="h4">Opening hours</h3><table class="hours"><?php foreach ($days as $k => $d) if (!empty($hrs[$k])) echo '<tr><th>' . $d . '</th><td>' . e($hrs[$k]) . '</td></tr>'; ?></table><?php endif; ?></div>
-    <div class="panel"><h2 class="h3">Send an inquiry</h2><p class="small">Tell <?= e($b['name']) ?> about your project. Messages go to the directory team, who pass your request on.</p>
+    <div class="biz-contact-card"><h3 class="h4">Send an inquiry</h3><p class="small">Messages go to the directory team, who pass your request on to the business.</p>
       <?php if ($r): ?><p class="notice <?= $r['ok'] ? 'ok' : 'err' ?>" role="status"><?= e($r['msg']) ?></p><?php endif; ?>
       <?php if (!$r || !$r['ok']): ?><form method="post" class="form"><?= csrf_field() ?><input type="hidden" name="business" value="<?= e($b['slug']) ?>">
       <label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Message<textarea name="message" rows="6" required><?= e($msg0) ?></textarea></label>
       <input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Send inquiry</button></form><?php endif; ?></div>
-    <div class="panel src"><b>Data status:</b> <?= badge($b) ?><?php if (!empty($b['sources'])): ?><p class="small">Sources checked: <?= e($b['sources']) ?></p><?php endif; ?><p class="small">Information shown comes from public sources and may be out of date. Please confirm details with the business. <a href="<?= e(url('contact/')) ?>">Report a correction</a>.</p><p class="small">Own this business? <a href="<?= e(url('contact/')) ?>">Ask us to update this profile</a>.</p></div>
-  </aside>
+  </div>
+  <p class="biz-src small"><b>Data status:</b> <?= badge($b) ?><?= !empty($b['sources']) ? ' Sources checked: ' . e($b['sources']) . '.' : '' ?> Information shown comes from public sources and may be out of date — please confirm details with the business. <a href="<?= e(url('contact/')) ?>">Report a correction</a> · <a href="<?= e(url('contact/')) ?>">Own this business?</a></p>
 </div></section>
 <?php
 $faqs = $b['faqs'] ?? [];
@@ -61,5 +65,5 @@ if (!$faqs) { // auto FAQs, built only from fields that are filled in
     if ($areas) $faqs[] = ['q' => 'What areas does ' . $b['name'] . ' serve?', 'a' => 'Listed service areas include ' . implode(', ', $areas) . '.'];
     if (!empty($b['phone'])) $faqs[] = ['q' => 'How can I contact ' . $b['name'] . '?', 'a' => 'You can call ' . $b['phone'] . (!empty($b['website']) ? ' or visit the business website.' : '.')];
 }
-if ($faqs): global $PAGE; $fq = []; foreach ($faqs as $f0) $fq[] = ['@type' => 'Question', 'name' => $f0['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f0['a']]]; echo '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $fq], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'; ?><section class="section alt"><div class="wrap narrow"><h2>Frequently asked questions</h2><?php foreach ($faqs as $f): ?><details class="acc"><summary><?= e($f['q']) ?></summary><p><?= e($f['a']) ?></p></details><?php endforeach; ?></div></section><?php endif; ?>
+if ($faqs): $fq = []; foreach ($faqs as $f0) $fq[] = ['@type' => 'Question', 'name' => $f0['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f0['a']]]; echo '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $fq], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'; ?><section class="section alt"><div class="wrap narrow"><h2>Frequently asked questions</h2><?php foreach ($faqs as $f): ?><details class="acc"><summary><?= e($f['q']) ?></summary><p><?= e($f['a']) ?></p></details><?php endforeach; ?></div></section><?php endif; ?>
 <?php if ($rel): ?><section class="section"><div class="wrap"><h2 class="h3">Other landscaping businesses in Ocala</h2><div class="grid-3"><?php foreach ($rel as $x) echo biz_card($x); ?></div></div></section><?php endif; ?>
