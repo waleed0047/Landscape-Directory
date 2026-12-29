@@ -64,7 +64,7 @@ $logo = $t['brand']['logo'];
     </div>
     <div class="foot-bottom">
       <span>&copy; <?= date('Y') ?> <?= e($t['footer']['copyright'] ?: site_name()) ?>. An independent directory – not affiliated with listed businesses.</span><?php if ($sc = stock_credit()): ?> <span><?= e($sc) ?></span><?php endif; ?>
-      <ul class="plain inline"><?php foreach ($nav['footer'] as $n): ?><li><a href="<?= e(nav_url($n['url'])) ?>"><?= e($n['label']) ?></a></li><?php endforeach; ?></ul>
+      <ul class="plain inline"><?php foreach ($nav['footer'] as $n): ?><li><a href="<?= e(nav_url($n['url'])) ?>"><?= e($n['label']) ?></a></li><?php endforeach; ?><li><a class="foot-admin" href="<?= e(url('admin/')) ?>" rel="nofollow">Admin</a></li></ul>
     </div>
   </div>
 </footer>
