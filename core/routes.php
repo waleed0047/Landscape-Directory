@@ -98,7 +98,7 @@ if ($path === 'sitemap.xml') {
 }
 if ($path === 'api/businesses') {
     $o = [];
-    foreach (businesses() as $x) $o[] = ['slug' => $x['slug'], 'name' => $x['name'], 'url' => biz_url($x), 'img' => !empty($x['image']) ? media_url($x['image']) : '', 'address' => trim(($x['address'] ?? '') . ' ' . ($x['city'] ?? '') . ' ' . ($x['state'] ?? '') . ' ' . ($x['zip'] ?? '')), 'city' => $x['city'] ?? '', 'areas' => $x['service_areas'] ?? [], 'phone' => $x['phone'] ?? '', 'services' => $x['services'] ?? [], 'service_names' => biz_services($x), 'short' => excerpt($x['short'] ?? '', 110), 'lat' => ($x['lat'] ?? '') !== '' && $x['lat'] !== null ? (float)$x['lat'] : null, 'lng' => ($x['lng'] ?? '') !== '' && $x['lng'] !== null ? (float)$x['lng'] : null, 'verification' => $x['verification'] ?? 'unverified'];
+    foreach (businesses() as $x) $o[] = ['slug' => $x['slug'], 'name' => $x['name'], 'url' => biz_url($x), 'img' => ($bi = biz_img($x)) !== '' ? media_url($bi) : '', 'address' => trim(($x['address'] ?? '') . ' ' . ($x['city'] ?? '') . ' ' . ($x['state'] ?? '') . ' ' . ($x['zip'] ?? '')), 'city' => $x['city'] ?? '', 'areas' => $x['service_areas'] ?? [], 'phone' => $x['phone'] ?? '', 'services' => $x['services'] ?? [], 'service_names' => biz_services($x), 'short' => excerpt($x['short'] ?? '', 110), 'lat' => ($x['lat'] ?? '') !== '' && $x['lat'] !== null ? (float)$x['lat'] : null, 'lng' => ($x['lng'] ?? '') !== '' && $x['lng'] !== null ? (float)$x['lng'] : null, 'verification' => $x['verification'] ?? 'unverified'];
     header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: public, max-age=300');
     echo json_encode($o, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); exit;
 }
